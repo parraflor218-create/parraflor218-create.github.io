@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema CETAC 12 Deluxe</title>
+
+<!-- FUENTE ELEGANTE -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6f6,#e6d6ff);
+    overflow-x:hidden;
+}
+
+/* FLORES */
+.flor{
+    position:fixed;
+    top:-50px;
+    font-size:25px;
+    animation:caer linear infinite;
+    z-index:999;
+    pointer-events:none;
+}
+
+@keyframes caer{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* LOGIN */
+
+#login{
+    width:350px;
+    margin:120px auto;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+#login h2{
+    color:#9c27b0;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#f7f0ff;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff7bd5,#b388ff);
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    opacity:0.9;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    position:fixed;
+    background:linear-gradient(180deg,#c77dff,#ff8bd7);
+    color:white;
+    padding-top:20px;
+    box-shadow:4px 0 20px rgba(0,0,0,0.15);
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+.sidebar button{
+    width:90%;
+    margin:10px auto;
+    display:block;
+    background:rgba(255,255,255,0.2);
+    text-align:left;
+    border-radius:15px;
+    font-size:15px;
+}
+
+.sidebar button:hover{
+    background:rgba(255,255,255,0.35);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:250px;
+    padding:30px;
+}
+
+/* CARDS */
+
+.card{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(8px);
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    animation:aparecer 0.6s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card h2{
+    color:#a020f0;
+    margin-bottom:15px;
+}
+
+/* TABLAS */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    background:#d291ff;
+    color:white;
+}
+
+td,th{
+    padding:12px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f7e8ff;
+}
+
+tr:nth-child(odd){
+    background:#fff;
+}
+
+/* SECCIONES */
+
+.seccion{
+    display:none;
+}
+
+.activa{
+    display:block;
+}
+
+/* TITULO DASHBOARD */
+
+.titulo-bienvenida{
+    font-size:38px;
+    color:#b5179e;
+    font-weight:700;
+}
+
+.sub{
+    margin-top:10px;
+    color:#6a4c93;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLORES -->
+<div id="flores"></div>
+
+<!-- LOGIN -->
+<div id="login">
+    <h2>🌸 CETAC 12 🌸</h2>
+
+    <input id="usuario" placeholder="Usuario">
+    <input id="password" type="password" placeholder="Contraseña">
+
+    <button onclick="entrar()">Ingresar</button>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+    <div class="sidebar">
+        <h2>🌸 CETAC 12</h2>
+
+        <button onclick="mostrar('dashboard')">🏠 Inicio</button>
+        <button onclick="mostrar('registro')">📝 Registrar</button>
+        <button onclick="mostrar('lista')">👩‍🎓 Alumnos</button>
+        <button onclick="mostrar('calificaciones')">📚 Calificaciones</button>
+    </div>
+
+    <div class="main">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="seccion activa">
+
+            <div class="card">
+                <div class="titulo-bienvenida">
+                    Bienvenido al Sistema Escolar
+                </div>
+
+                <p class="sub">
+                    Plataforma moderna de gestión académica ✨
+                </p>
+            </div>
+
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="registro" class="seccion">
+
+            <div class="card">
+                <h2>Registrar Alumno</h2>
+
+                <input id="nombre" placeholder="Nombre del alumno">
+                <input id="grupo" placeholder="Grupo">
+
+                <button onclick="registrar()">Guardar Alumno</button>
+            </div>
+
+        </div>
+
+        <!-- LISTA -->
+        <div id="lista" class="seccion">
+
+            <div class="card">
+                <h2>Lista de Alumnos</h2>
+
+                <table id="tablaAlumnos"></table>
+            </div>
+
+        </div>
+
+        <!-- CALIFICACIONES -->
+        <div id="calificaciones" class="seccion">
+
+            <div class="card">
+                <h2>Agregar Calificación</h2>
+
+                <input id="alumnoCal" placeholder="Nombre del alumno">
+                <input id="calificacion" placeholder="Calificación">
+
+                <button onclick="guardarCalificacion()">
+                    Guardar Calificación
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>Calificaciones</h2>
+
+                <table id="tablaCalificaciones"></table>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* FLORES ANIMADAS */
+
+function crearFlores(){
+
+    const flores=["🌸","🌺","🌷","💮"];
+
+    setInterval(()=>{
+
+        let flor=document.createElement("div");
+        flor.classList.add("flor");
+
+        flor.innerHTML=flores[Math.floor(Math.random()*flores.length)];
+
+        flor.style.left=Math.random()*100+"vw";
+
+        flor.style.animationDuration=
+        (Math.random()*5+5)+"s";
+
+        flor.style.fontSize=
+        (Math.random()*20+20)+"px";
+
+        document.body.appendChild(flor);
+
+        setTimeout(()=>{
+            flor.remove();
+        },10000);
+
+    },300);
+}
+
+crearFlores();
+
+/* LOGIN */
+
+function entrar(){
+
+    let u=document.getElementById("usuario").value;
+    let p=document.getElementById("password").value;
+
+    if(u==="admin" && p==="1234"){
+
+        login.style.display="none";
+        app.style.display="block";
+
+        cargarAlumnos();
+        cargarCalificaciones();
+
+    }else{
+        alert("Usuario o contraseña incorrectos");
+    }
+}
+
+/* NAVEGACIÓN */
+
+function mostrar(sec){
+
+    document
+    .querySelectorAll(".seccion")
+    .forEach(s=>s.classList.remove("activa"));
+
+    document
+    .getElementById(sec)
+    .classList.add("activa");
+}
+
+/* REGISTRAR */
+
+function registrar(){
+
+    let nombre=document.getElementById("nombre").value;
+    let grupo=document.getElementById("grupo").value;
+
+    if(nombre==="" || grupo===""){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    let alumnos=
+    JSON.parse(localStorage.getItem("alumnos")) || [];
+
+    alumnos.push({nombre,grupo});
+
+    localStorage.setItem(
+        "alumnos",
+        JSON.stringify(alumnos)
+    );
+
+    cargarAlumnos();
+
+    alert("Alumno agregado ✨");
+
+    document.getElementById("nombre").value="";
+    document.getElementById("grupo").value="";
+}
+
+/* MOSTRAR ALUMNOS */
+
+function cargarAlumnos(){
+
+    let tabla=document.getElementById("tablaAlumnos");
+
+    let alumnos=
+    JSON.parse(localStorage.getItem("alumnos")) || [];
+
+    tabla.innerHTML=
+    `
+    <tr>
+    <th>Nombre</th>
+    <th>Grupo</th>
+    <th>Acciones</th>
+    </tr>
+    `;
+
+    alumnos.forEach((a,i)=>{
+
+        tabla.innerHTML+=
+        `
+        <tr>
+        <td>${a.nombre}</td>
+        <td>${a.grupo}</td>
+
+        <td>
+        <button onclick="editar(${i})">
+        Editar
+        </button>
+
+        <button onclick="eliminar(${i})">
+        Eliminar
+        </button>
+        </td>
+
+        </tr>
+        `;
+    });
+}
+
+/* EDITAR */
+
+function editar(i){
+
+    let alumnos=
+    JSON.parse(localStorage.getItem("alumnos"));
+
+    let nuevoNombre=
+    prompt("Nuevo nombre:", alumnos[i].nombre);
+
+    let nuevoGrupo=
+    prompt("Nuevo grupo:", alumnos[i].grupo);
+
+    if(nuevoNombre && nuevoGrupo){
+
+        alumnos[i]={
+            nombre:nuevoNombre,
+            grupo:nuevoGrupo
+        };
+
+        localStorage.setItem(
+            "alumnos",
+            JSON.stringify(alumnos)
+        );
+
+        cargarAlumnos();
+    }
+}
+
+/* ELIMINAR */
+
+function eliminar(i){
+
+    let alumnos=
+    JSON.parse(localStorage.getItem("alumnos"));
+
+    alumnos.splice(i,1);
+
+    localStorage.setItem(
+        "alumnos",
+        JSON.stringify(alumnos)
+    );
+
+    cargarAlumnos();
+}
+
+/* CALIFICACIONES */
+
+function guardarCalificacion(){
+
+    let nombre=
+    document.getElementById("alumnoCal").value;
+
+    let cal=parseFloat(
+    document.getElementById("calificacion").value);
+
+    let datos=
+    JSON.parse(localStorage.getItem("calificaciones"))
+    || [];
+
+    datos.push({nombre,cal});
+
+    localStorage.setItem(
+        "calificaciones",
+        JSON.stringify(datos)
+    );
+
+    cargarCalificaciones();
+
+    alert("Calificación guardada 📚");
+
+    document.getElementById("alumnoCal").value="";
+    document.getElementById("calificacion").value="";
+}
+
+/* MOSTRAR CALIFICACIONES */
+
+function cargarCalificaciones(){
+
+    let tabla=
+    document.getElementById("tablaCalificaciones");
+
+    let datos=
+    JSON.parse(localStorage.getItem("calificaciones"))
+    || [];
+
+    tabla.innerHTML=
+    `
+    <tr>
+    <th>Nombre</th>
+    <th>Calificación</th>
+    <th>Acción</th>
+    </tr>
+    `;
+
+    let suma=0;
+
+    datos.forEach((c,i)=>{
+
+        suma+=c.cal;
+
+        tabla.innerHTML+=
+        `
+        <tr>
+        <td>${c.nombre}</td>
+        <td>${c.cal}</td>
+
+        <td>
+        <button onclick="eliminarCal(${i})">
+        Eliminar
+        </button>
+        </td>
+
+        </tr>
+        `;
+    });
+
+    let promedio=
+    datos.length
+    ? (suma/datos.length).toFixed(2)
+    : 0;
+
+    tabla.innerHTML+=
+    `
+    <tr>
+    <td><b>PROMEDIO</b></td>
+    <td colspan="2">
+    <b>${promedio}</b>
+    </td>
+    </tr>
+    `;
+}
+
+/* ELIMINAR CALIFICACIÓN */
+
+function eliminarCal(i){
+
+    let datos=
+    JSON.parse(localStorage.getItem("calificaciones"));
+
+    datos.splice(i,1);
+
+    localStorage.setItem(
+        "calificaciones",
+        JSON.stringify(datos)
+    );
+
+    cargarCalificaciones();
+}
+
+</script>
+
+</body>
+</html>
